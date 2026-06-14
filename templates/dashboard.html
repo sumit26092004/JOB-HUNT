@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AI Job Hunt Agent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-body">
+    <nav class="glass-nav">
+        <div class="nav-brand">AI Job Hunter</div>
+        <div class="nav-user">
+            <span>{{ user_email }}</span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <div class="glass-container controls-section">
+            <h2>Start Hunting</h2>
+            <p class="subtitle">Configure your next opportunity</p>
+            
+            <form id="apply-form" enctype="multipart/form-data">
+                <div class="input-group">
+                    <label for="sender_name">Your Name</label>
+                    <input type="text" id="sender_name" name="sender_name" placeholder="e.g. John Doe" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="job_role">Target Job Role</label>
+                    <input type="text" id="job_role" name="job_role" placeholder="e.g. Senior Python Developer" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" placeholder="e.g. Remote, New York" value="Remote">
+                </div>
+
+                <div class="input-group">
+                    <label for="experience">Years of Experience (Optional)</label>
+                    <input type="text" id="experience" name="experience" placeholder="e.g. 3 years">
+                </div>
+
+                <div class="input-group">
+                    <label for="resume">Upload Resume (.pdf or .txt) (Optional if using LaTeX below)</label>
+                    <input type="file" id="resume" name="resume" accept=".txt,.pdf" class="file-input">
+                </div>
+                
+                <div class="input-group">
+                    <label for="latex_code">LaTeX Resume Source (Optional - for AI tailoring)</label>
+                    <textarea id="latex_code" name="latex_code" placeholder="\documentclass{article}... Paste your LaTeX resume code here if you want it tailored for each job!" rows="4" style="width: 100%; padding: 0.75rem; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 8px; color: white; font-family: monospace; resize: vertical;"></textarea>
+                </div>
+                
+                <button type="submit" class="primary-btn apply-btn" id="start-btn">Start Applying</button>
+            </form>
+        </div>
+
+        <div class="glass-container terminal-section">
+            <div class="terminal-header">
+                <div class="dots">
+                    <span></span><span></span><span></span>
+                </div>
+                <span>Agent Status</span>
+            </div>
+            <div class="terminal-output" id="terminal-output">
+                <p class="sys-msg">Ready. Awaiting your command.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

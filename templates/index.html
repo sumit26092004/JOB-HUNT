@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Job Hunt Agent | Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+    <div class="glass-container auth-box">
+        <h1>AI Job Hunter</h1>
+        <p class="subtitle">Automate your career growth.</p>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <div class="toggle-container">
+            <button id="show-login" class="toggle-btn active" onclick="toggleAuth('login')">Login</button>
+            <button id="show-signup" class="toggle-btn" onclick="toggleAuth('signup')">Sign Up</button>
+        </div>
+
+        <form method="POST" action="/" class="auth-form" id="auth-form">
+            <input type="hidden" name="action" id="form-action" value="login">
+            
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="you@example.com">
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Gmail App Password</label>
+                <input type="password" id="password" name="password" required placeholder="16-character app password">
+            </div>
+            
+            <button type="submit" class="primary-btn" id="submit-btn">Login</button>
+        </form>
+    </div>
+
+    <script>
+        function toggleAuth(mode) {
+            const formAction = document.getElementById('form-action');
+            const submitBtn = document.getElementById('submit-btn');
+            const btnLogin = document.getElementById('show-login');
+            const btnSignup = document.getElementById('show-signup');
+
+            if (mode === 'login') {
+                formAction.value = 'login';
+                submitBtn.innerText = 'Login';
+                btnLogin.classList.add('active');
+                btnSignup.classList.remove('active');
+            } else {
+                formAction.value = 'signup';
+                submitBtn.innerText = 'Create Account';
+                btnSignup.classList.add('active');
+                btnLogin.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>

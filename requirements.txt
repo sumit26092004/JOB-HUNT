@@ -1,0 +1,9 @@
+requests
+python-dotenv
+openai
+PyPDF2
+schedule
+Flask
+Werkzeug
+gunicorn
+psycopg2-binary
